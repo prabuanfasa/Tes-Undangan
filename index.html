@@ -17,12 +17,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
 <meta name="format-detection" content="telephone=no">
 
-<!-- Google Fonts (Termasuk Pengganti Font Kaligrafi & Serif Bebas CORS) -->
+<!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
-<!-- Stylesheets dari Server Referensi -->
+<!-- Stylesheets Server Referensi -->
 <link rel="stylesheet" href="https://by.punakawandigital.com/wp-content/plugins/bdthemes-element-pack/assets/css/bdt-uikit.css" media="all">
 <link rel="stylesheet" href="https://by.punakawandigital.com/wp-content/plugins/bdthemes-element-pack/assets/css/ep-helper.css" media="all">
 <link rel="stylesheet" href="https://by.punakawandigital.com/wp-content/plugins/exclusive-addons-for-elementor/assets/css/exad-styles.min.css" media="all">
@@ -48,12 +48,88 @@
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 <style>
-  /* 1. OVERRIDE FONT BEBAS CORS AGAR IDENTIK DENGAN CONTOH */
-  /* Nama Mempelai Kaligrafi (Cover, Desktop Kiri, Hero, Bride & Groom) */
+  /* =========================================================
+     1. PENGATURAN ANIMASI HALUS & CEPAT
+     ========================================================= */
+  :root {
+    --anim-kurva: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Cover Awal */
+  .cover-anim {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: coverFadeIn 0.85s var(--anim-kurva) forwards;
+  }
+  .cover-anim-1 { animation-delay: 0.1s; }
+  .cover-anim-2 { animation-delay: 0.25s; }
+  .cover-anim-3 { animation-delay: 0.4s; }
+  .cover-anim-4 { animation-delay: 0.52s; }
+  .cover-anim-5 { animation-delay: 0.65s; }
+  @keyframes coverFadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Wadah Putih Semi-Transparan Hero (Muncul Lebih Dulu) */
+  .hero-box-reveal {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.75s var(--anim-kurva), transform 0.75s var(--anim-kurva);
+    will-change: opacity, transform;
+  }
+  .hero-box-reveal.is-visible {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+  }
+
+  /* Teks di Dalam Hero (Menyusul Cepat Setelah Wadah Putih Muncul) */
+  .hero-text-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.7s var(--anim-kurva), transform 0.7s var(--anim-kurva);
+    will-change: opacity, transform;
+  }
+  .hero-text-reveal.is-visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+
+  /* Elemen Scroll & Panel Kiri Desktop */
+  .anim-item {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+    transition: opacity 0.85s var(--anim-kurva), transform 0.85s var(--anim-kurva);
+    will-change: opacity, transform;
+  }
+  .anim-item.is-visible {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1) !important;
+  }
+
+  /* Animasi Ornamen Bunga */
+  .pluse img { animation: pluse 4s infinite ease-in-out alternate; transform-origin: center; }
+  .fla1 img { animation: fla1 2.2s infinite ease-in-out alternate; transform-origin: left bottom; }
+  .flb1 img { animation: flb1 2.2s infinite ease-in-out alternate; transform-origin: left bottom; }
+  @keyframes fla1 { from { transform: rotate(-2.5deg) scale(1); } to { transform: rotate(1.5deg) scale(1.04); } }
+  @keyframes flb1 { from { transform: rotate(1deg) scale(1); } to { transform: rotate(-2.5deg) scale(1.04); } }
+  @keyframes pluse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+  /* =========================================================
+     2. TIPOGRAFI IDENTIK REFERENSI (NON-UPPERCASE)
+     ========================================================= */
+  h1, h2, h3, h4, h5, h6, p, span, a, button, .elementor-heading-title {
+    text-transform: none !important;
+  }
+
+  /* Font Kaligrafi Sambung (Nama Mempelai & Judul Utama) */
   .elementor-112452 .elementor-element.elementor-element-2b2b904e .elementor-heading-title,
   .elementor-112452 .elementor-element.elementor-element-68e930eb,
   .elementor-112452 .elementor-element.elementor-element-594a2c0d .elementor-heading-title,
   .elementor-112452 .elementor-element.elementor-element-1c29bb73 .elementor-heading-title,
+  .elementor-112452 .elementor-element.elementor-element-1d002d30 .elementor-heading-title,
+  .elementor-112452 .elementor-element.elementor-element-6b19c05 .elementor-heading-title,
+  .elementor-112452 .elementor-element.elementor-element-56ac608b .elementor-heading-title,
+  .elementor-112452 .elementor-element.elementor-element-65ab7f7 .elementor-heading-title,
   .elementor-112452 .elementor-element.elementor-element-2321cd3d .elementor-heading-title {
     font-family: 'Alex Brush', 'Great Vibes', cursive !important;
     font-weight: 400 !important;
@@ -62,30 +138,24 @@
 
   .elementor-112452 .elementor-element.elementor-element-157392aa .elementor-heading-title {
     font-family: 'Alex Brush', 'Great Vibes', cursive !important;
-    font-size: 68px !important;
+    font-size: 66px !important;
     font-weight: 400 !important;
-    color: #e2c792 !important;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45) !important;
+    color: #e4c994 !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5) !important;
     line-height: 1.1 !important;
   }
 
-  /* Judul Section Serif Mewah (The Wedding Of, Bride Groom, Save The Date, Akad, Resepsi) */
-  .elementor-112452 .elementor-element.elementor-element-4cda6eb3 .elementor-heading-title,
-  .elementor-112452 .elementor-element.elementor-element-29b2e33b .elementor-heading-title,
-  .elementor-112452 .elementor-element.elementor-element-1260a612 .elementor-heading-title,
+  /* Font Serif Klasik (Judul Section & Nama Lengkap) */
   .elementor-112452 .elementor-element.elementor-element-46971e5f .elementor-heading-title,
-  .elementor-112452 .elementor-element.elementor-element-1d002d30 .elementor-heading-title,
-  .elementor-112452 .elementor-element.elementor-element-6b19c05 .elementor-heading-title,
-  .elementor-112452 .elementor-element.elementor-element-56ac608b .elementor-heading-title,
   .elementor-112452 .elementor-element.elementor-element-6532e81d .elementor-heading-title,
-  .elementor-112452 .elementor-element.elementor-element-65ab7f7 .elementor-heading-title,
   .elementor-112452 .elementor-element.elementor-element-78d66d24 .elementor-heading-title,
   .elementor-112452 .elementor-element.elementor-element-358a7c43 .elementor-heading-title {
-    font-family: 'Cinzel', 'Cormorant Garamond', serif !important;
-    letter-spacing: 1.5px !important;
+    font-family: 'Cormorant Garamond', 'Playfair Display', serif !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px !important;
   }
 
-  /* Teks Ayat & Isi */
+  /* Font Isi & Ayat */
   .elementor-112452 .elementor-element.elementor-element-11e547fa,
   .elementor-112452 .elementor-element.elementor-element-4233efa5 .elementor-heading-title,
   .elementor-112452 .elementor-element.elementor-element-5f5d59f5 .elementor-heading-title,
@@ -97,64 +167,186 @@
     font-family: 'Cormorant Garamond', 'Playfair Display', serif !important;
   }
 
-  /* 2. PERBAIKAN PANEL KIRI DESKTOP (#desk_cov) AGAR BACKGROUND GAZEBO MUNCUL */
-  #desk_cov {
-    background-image: linear-gradient(180deg, rgba(16, 36, 30, 0.15) 0%, rgba(16, 36, 30, 0.65) 100%),
-                      url('https://by.punakawandigital.com/wp-content/uploads/2026/06/Muslim-21-1-1024x1024.jpg') !important;
-    background-size: cover !important;
-    background-position: center center !important;
-    background-repeat: no-repeat !important;
-  }
-  #desk_cov .elementor-element-29b2e33b .elementor-heading-title,
-  #desk_cov .elementor-element-11e547fa {
-    color: #ffffff !important;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.6) !important;
+  /* =========================================================
+     3. PANEL KIRI DESKTOP FIXED (STAY SAAT SCROLL)
+     ========================================================= */
+  @media (min-width: 1025px) {
+    .elementor-112452 .elementor-element.elementor-element-119a99f2 {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: flex-start !important;
+      width: 100% !important;
+    }
+
+    #desk_cov {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      bottom: 0 !important;
+      width: calc(100vw - 440px) !important;
+      height: 100vh !important;
+      z-index: 10 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-end !important;
+      align-items: flex-end !important;
+      padding: 0 56px 56px 56px !important;
+      text-align: right !important;
+      background-image: linear-gradient(180deg, rgba(16, 36, 30, 0.08) 0%, rgba(16, 36, 30, 0.68) 100%),
+                        url('https://by.punakawandigital.com/wp-content/uploads/2026/06/Muslim-21-1-1024x1024.jpg') !important;
+      background-size: cover !important;
+      background-position: center center !important;
+      background-repeat: no-repeat !important;
+      border-right: 4px solid #d5be91 !important;
+    }
+
+    #desk_cov .elementor-element-29b2e33b,
+    #desk_cov .elementor-element-157392aa,
+    #desk_cov .elementor-element-11e547fa {
+      width: 100% !important;
+      max-width: 620px !important;
+      text-align: right !important;
+    }
+
+    #desk_cov .elementor-element-29b2e33b .elementor-heading-title {
+      font-family: 'Cormorant Garamond', serif !important;
+      font-size: 18px !important;
+      letter-spacing: 3px !important;
+      text-transform: uppercase !important;
+      color: #ffffff !important;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.55) !important;
+    }
+
+    #desk_cov .elementor-element-11e547fa {
+      color: #ffffff !important;
+      font-size: 16px !important;
+      line-height: 1.55 !important;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.65) !important;
+    }
+
+    .elementor-112452 .elementor-element.elementor-element-3ee0eaac {
+      margin-left: calc(100vw - 440px) !important;
+      width: 440px !important;
+      max-width: 440px !important;
+      min-height: 100vh !important;
+      position: relative !important;
+      z-index: 20 !important;
+    }
   }
 
-  /* 3. SISTEM ANIMASI REVEAL YANG HALUS & PRESISI WAKTU */
-  .anim-item {
-    opacity: 0;
-    transform: translateY(24px) scale(0.96);
-    transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
-  }
-  .anim-item.is-visible {
-    opacity: 1 !important;
-    transform: translateY(0) scale(1) !important;
-  }
-
-  /* Animasi Cover Awal */
-  .cover-anim {
-    opacity: 0;
-    transform: translateY(18px);
-    animation: coverFadeIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  .cover-anim-1 { animation-delay: 0.15s; }
-  .cover-anim-2 { animation-delay: 0.35s; }
-  .cover-anim-3 { animation-delay: 0.55s; }
-  .cover-anim-4 { animation-delay: 0.70s; }
-  .cover-anim-5 { animation-delay: 0.90s; }
-  @keyframes coverFadeIn {
-    to { opacity: 1; transform: translateY(0); }
+  /* =========================================================
+     4. BINGKAI PROFIL KUBAH EMAS & ORNAMEN BUNGA
+     ========================================================= */
+  .profile-arch-box {
+    position: relative;
+    width: 245px;
+    height: 315px;
+    margin: 10px auto 22px auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
   }
 
-  /* Animasi Bunga Goyang Halus */
-  .pluse img { animation: pluse 4.5s infinite ease-in-out alternate; transform-origin: left top; }
-  .fla1 img { animation: fla1 2.4s infinite ease-in-out alternate; transform-origin: left bottom; }
-  .flb1 img { animation: flb1 2.4s infinite ease-in-out alternate; transform-origin: left bottom; }
-  @keyframes fla1 { from { transform: rotate(-2.5deg) scale(1); } to { transform: rotate(1.5deg) scale(1.04); } }
-  @keyframes flb1 { from { transform: rotate(1deg) scale(1); } to { transform: rotate(-2.5deg) scale(1.04); } }
-  @keyframes pluse { 0%, 100% { transform: scale3d(1,1,1); } 50% { transform: scale3d(1.04,1.04,1.04); } }
+  .profile-arch-frame {
+    position: relative;
+    width: 205px;
+    height: 295px;
+    background: linear-gradient(180deg, #eed8ac 0%, #e5ca96 100%);
+    border: 3.5px solid #c39d59;
+    border-radius: 105px 105px 24px 24px;
+    box-shadow: 0 8px 22px rgba(39, 80, 71, 0.14), inset 0 0 0 3px rgba(255, 255, 255, 0.35);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 2;
+  }
 
-  /* Layout & Cover Lock */
+  .profile-arch-box::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 34px;
+    height: 34px;
+    background: #eed8ac;
+    border-top: 3.5px solid #c39d59;
+    border-left: 3.5px solid #c39d59;
+    border-radius: 4px 0 0 0;
+    z-index: 1;
+  }
+
+  .profile-arch-frame img.avatar-img {
+    width: 86%;
+    height: auto;
+    max-height: 92%;
+    object-fit: contain;
+    display: block;
+    margin-bottom: -4px;
+    z-index: 3;
+  }
+
+  .decor-leaf-left {
+    position: absolute;
+    left: -18px;
+    bottom: 72px;
+    width: 72px;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .decor-leaf-right {
+    position: absolute;
+    right: -18px;
+    bottom: 72px;
+    width: 72px;
+    transform: scaleX(-1);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .decor-flower-left {
+    position: absolute;
+    left: -12px;
+    bottom: -8px;
+    width: 112px;
+    z-index: 4;
+    pointer-events: none;
+  }
+  .decor-flower-right {
+    position: absolute;
+    right: -12px;
+    bottom: -8px;
+    width: 112px;
+    transform: scaleX(-1);
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  /* =========================================================
+     5. RSVP, AMPLOP & LAYOUT UMUM
+     ========================================================= */
+  .rsvp-pills {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  .rsvp-pill {
+    flex: 1 !important;
+    padding: 9px 12px !important;
+    font-size: 13px !important;
+    border-radius: 8px !important;
+    justify-content: center !important;
+  }
+  .rsvp-send {
+    font-size: 14px !important;
+  }
+
   .niku-multiline { white-space: normal; }
   .niku-multiline br, .niku-multiline br.niku-lb { display: block; margin: 0; line-height: 1.5; content: ''; }
   body.idb-hide-love-story .ls-section:not(.amplop-section){display:none!important}
   body.idb-hide-love-story .ls-section.amplop-section .ls-con{display:none!important}
   body.idb-hide-live-streaming .stream-con{display:none!important}
-  @media screen and (max-width:768px){
-    input[type="text"],input[type="email"],input[type="tel"],input[type="number"],input[type="search"],input[type="url"],input[type="password"],input:not([type]),textarea,select{font-size:16px!important;}
-  }
 
   html, body { height:100%; min-height:100%; margin:0; padding:0; }
   #sec {
@@ -165,7 +357,6 @@
   #kolom { pointer-events:auto; }
   body.is-locked { overflow:hidden !important; width:100% !important; position:fixed; }
 
-  /* Bank Mandiri Badge & QR Placeholder */
   .mandiri-badge {
     background: linear-gradient(135deg, #003d79 0%, #0055a5 100%);
     color: #ffffff;
@@ -250,53 +441,51 @@
     <!-- MAIN WRAPPER -->
     <div class="elementor-element elementor-element-119a99f2 e-con-full e-flex e-con e-parent e-lazyloaded" data-id="119a99f2" data-element_type="container">
         
-        <!-- DESKTOP LEFT PANEL -->
+        <!-- DESKTOP LEFT PANEL (FIXED / STAY SAAT KANAN DI-SCROLL) -->
         <div class="elementor-element elementor-element-118c2f61 e-con-full elementor-hidden-tablet elementor-hidden-mobile e-flex e-con e-child" data-id="118c2f61" data-element_type="container" id="desk_cov" data-settings='{"background_background":"classic"}'>
-            <div class="anim-item desktop-reveal elementor-element elementor-element-29b2e33b elementor-widget elementor-widget-heading" data-delay="300" data-id="29b2e33b" data-element_type="widget" data-widget_type="heading.default">
+            <div class="anim-item desktop-reveal elementor-element elementor-element-29b2e33b elementor-widget elementor-widget-heading" data-delay="220" data-id="29b2e33b" data-element_type="widget" data-widget_type="heading.default">
                 <div class="elementor-widget-container">
                     <p class="elementor-heading-title elementor-size-default">THE WEDDING OF</p>
                 </div>
             </div>
-            <div class="anim-item desktop-reveal elementor-element elementor-element-157392aa elementor-widget elementor-widget-heading" data-delay="550" data-id="157392aa" data-element_type="widget" data-widget_type="heading.default">
+            <div class="anim-item desktop-reveal elementor-element elementor-element-157392aa elementor-widget elementor-widget-heading" data-delay="380" data-id="157392aa" data-element_type="widget" data-widget_type="heading.default">
                 <div class="elementor-widget-container">
                     <p class="elementor-heading-title elementor-size-default">Firda &amp; Prabu</p>
                 </div>
             </div>
-            <div class="anim-item desktop-reveal elementor-element elementor-element-11e547fa elementor-widget elementor-widget-text-editor" data-delay="800" data-id="11e547fa" data-element_type="widget" data-widget_type="text-editor.default">
+            <div class="anim-item desktop-reveal elementor-element elementor-element-11e547fa elementor-widget elementor-widget-text-editor" data-delay="540" data-id="11e547fa" data-element_type="widget" data-widget_type="text-editor.default">
                 <div class="elementor-widget-container">
                     “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”<br><br>(Qs. Ar-Rum : 21)
                 </div>
-            </div>
-            <div class="elementor-element elementor-element-d5710bb elementor-widget elementor-widget-spacer" data-id="d5710bb" data-element_type="widget" data-widget_type="spacer.default">
-                <div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div>
             </div>
         </div>
 
         <!-- SCROLLABLE RIGHT / MOBILE CONTENT -->
         <div class="elementor-element elementor-element-3ee0eaac e-con-full e-flex e-con e-child" data-id="3ee0eaac" data-element_type="container">
             
-            <!-- HERO SLIDE AWAL -->
+            <!-- HERO SLIDE AWAL (KOTAK PUTIH MUNCUL DULU, LALU TEKS MENYUSUL CEPAT) -->
             <div class="elementor-element elementor-element-781ed4f0 e-con-full slideAwal e-flex e-con e-child" data-id="781ed4f0" data-element_type="container">
                 <div class="elementor-background-video-container">
                     <video id="hero-bg-video" class="elementor-background-video-hosted" role="presentation" muted playsinline preload="auto" style="width: 100%; height: 100%; object-fit: cover;" src="https://inv.nikustory.id/wp-content/uploads/2026/02/VINTAGE-06-BARU.mp4"></video>
                 </div>
-                <div class="elementor-element elementor-element-1075279a e-con-full e-flex e-con e-child" data-id="1075279a" data-element_type="container">
-                    <div class="anim-item hero-reveal elementor-element elementor-element-1260a612 elementor-widget elementor-widget-heading" data-delay="450" data-id="1260a612" data-element_type="widget" data-widget_type="heading.default">
+                <!-- Wadah Putih Semi-Transparan -->
+                <div id="hero-white-box" class="hero-box-reveal elementor-element elementor-element-1075279a e-con-full e-flex e-con e-child" data-id="1075279a" data-element_type="container">
+                    <div class="hero-text-reveal elementor-element elementor-element-1260a612 elementor-widget elementor-widget-heading" data-delay="180" data-id="1260a612" data-element_type="widget" data-widget_type="heading.default">
                         <div class="elementor-widget-container">
                             <h2 class="elementor-heading-title elementor-size-default">The Wedding of</h2>
                         </div>
                     </div>
-                    <div class="anim-item hero-reveal elementor-element elementor-element-68e930eb elementor-widget elementor-widget-text-editor" data-delay="700" data-id="68e930eb" data-element_type="widget" data-widget_type="text-editor.default">
+                    <div class="hero-text-reveal elementor-element elementor-element-68e930eb elementor-widget elementor-widget-text-editor" data-delay="300" data-id="68e930eb" data-element_type="widget" data-widget_type="text-editor.default">
                         <div class="elementor-widget-container">
                             Firda <br>&amp; Prabu
                         </div>
                     </div>
-                    <div class="anim-item hero-reveal elementor-element elementor-element-7155270e elementor-widget elementor-widget-heading" data-delay="950" data-id="7155270e" data-element_type="widget" data-widget_type="heading.default">
+                    <div class="hero-text-reveal elementor-element elementor-element-7155270e elementor-widget elementor-widget-heading" data-delay="420" data-id="7155270e" data-element_type="widget" data-widget_type="heading.default">
                         <div class="elementor-widget-container">
                             <h2 class="elementor-heading-title elementor-size-default">23. 01. 2027</h2>
                         </div>
                     </div>
-                    <div class="anim-item hero-reveal elementor-element elementor-element-3a39e25e elementor-align-center elementor-widget elementor-widget-button" data-delay="1150" data-id="3a39e25e" data-element_type="widget" data-widget_type="button.default">
+                    <div class="hero-text-reveal elementor-element elementor-element-3a39e25e elementor-align-center elementor-widget elementor-widget-button" data-delay="540" data-id="3a39e25e" data-element_type="widget" data-widget_type="button.default">
                         <div class="elementor-widget-container">
                             <div class="elementor-button-wrapper">
                                 <a class="elementor-button elementor-button-link elementor-size-xs" href="#date">
@@ -323,7 +512,7 @@
                         <img decoding="async" width="654" height="523" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/muslim-21-pos-flip-e1719212235813-1.png" class="attachment-full size-full" alt="">
                     </div>
                 </div>
-                <div class="anim-item scroll-reveal elementor-element elementor-element-4233efa5 elementor-widget elementor-widget-heading" data-delay="150" data-id="4233efa5" data-element_type="widget" data-widget_type="heading.default">
+                <div class="anim-item scroll-reveal elementor-element elementor-element-4233efa5 elementor-widget elementor-widget-heading" data-delay="120" data-id="4233efa5" data-element_type="widget" data-widget_type="heading.default">
                     <div class="elementor-widget-container">
                         <span class="elementor-heading-title elementor-size-default">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir."<br><br>(Qs. Ar-Rum : 21)</span>
                     </div>
@@ -343,7 +532,7 @@
                 </div>
             </div>
 
-            <!-- BRIDE & GROOM -->
+            <!-- BRIDE & GROOM (BINGKAI KUBAH EMAS + ILUSTRASI + BUNGA SIMETRIS) -->
             <div class="elementor-element elementor-element-73deb7b5 e-con-full e-flex e-con e-child" data-id="73deb7b5" data-element_type="container">
                 <div class="elementor-element elementor-element-553f7ee3 elementor-widget elementor-widget-spacer" data-id="553f7ee3" data-element_type="widget" data-widget_type="spacer.default">
                     <div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div>
@@ -353,7 +542,7 @@
                         <h2 class="elementor-heading-title elementor-size-default">Bride Groom</h2>
                     </div>
                 </div>
-                <div class="anim-item scroll-reveal elementor-element elementor-element-5f5d59f5 elementor-widget elementor-widget-heading" data-delay="150" data-id="5f5d59f5" data-element_type="widget" data-widget_type="heading.default">
+                <div class="anim-item scroll-reveal elementor-element elementor-element-5f5d59f5 elementor-widget elementor-widget-heading" data-delay="120" data-id="5f5d59f5" data-element_type="widget" data-widget_type="heading.default">
                     <div class="elementor-widget-container">
                         <h2 class="elementor-heading-title elementor-size-default">Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i serta kerabat sekalian untuk menghadiri acara pernikahan kami.</h2>
                     </div>
@@ -362,31 +551,15 @@
                     <div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div>
                 </div>
 
-                <!-- MEMPELAI WANITA -->
-                <div class="anim-item scroll-reveal elementor-element elementor-element-6810b09d e-con-full e-flex e-con e-child" data-id="6810b09d" data-element_type="container">
-                    <div class="elementor-element elementor-element-45751350 fra elementor-widget elementor-widget-image" data-id="45751350" data-element_type="widget" data-widget_type="image.default">
-                        <div class="elementor-widget-container">
-                            <img decoding="async" width="1058" height="1481" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/muslim-21-w-1-1-1.png" class="attachment-full size-full" alt="">
-                        </div>
+                <!-- MEMPELAI WANITA (FIRDA) -->
+                <div class="anim-item scroll-reveal profile-arch-box">
+                    <img class="decor-leaf-left" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A42-GREEN-PII.png" alt="">
+                    <img class="decor-leaf-right" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A42-GREEN-PII.png" alt="">
+                    <div class="profile-arch-frame">
+                        <img class="avatar-img" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/muslim-21-w-1-1-1.png" alt="Firda">
                     </div>
-                    <div class="elementor-element elementor-element-7be74d83 elementor-widget__width-inherit elementor-absolute fla1 elementor-widget elementor-widget-image" data-id="7be74d83" data-element_type="widget" data-widget_type="image.default">
-                        <div class="elementor-widget-container"><img loading="lazy" decoding="async" width="642" height="649" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A2-GREEN-PII.webp" class="attachment-full size-full" alt=""></div>
-                    </div>
-                    <div class="elementor-element elementor-element-7de1c670 elementor-widget__width-inherit elementor-absolute fla1 e-transform elementor-widget elementor-widget-image" data-id="7de1c670" data-element_type="widget" data-widget_type="image.default">
-                        <div class="elementor-widget-container"><img loading="lazy" decoding="async" width="642" height="649" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A2-GREEN-PII.webp" class="attachment-full size-full" alt="" style="transform: scaleX(-1);"></div>
-                    </div>
-                    <div class="elementor-element elementor-element-7b3a0682 elementor-widget__width-inherit elementor-absolute pluse e-transform elementor-widget elementor-widget-image" data-id="7b3a0682" data-element_type="widget" data-widget_type="image.default">
-                        <div class="elementor-widget-container"><img loading="lazy" decoding="async" width="213" height="150" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A42-GREEN-PII.png" class="attachment-full size-full" alt="" style="transform: scaleX(-1);"></div>
-                    </div>
-                    <div class="elementor-element elementor-element-7c876a9 elementor-widget__width-inherit elementor-absolute pluse elementor-widget elementor-widget-image" data-id="7c876a9" data-element_type="widget" data-widget_type="image.default">
-                        <div class="elementor-widget-container"><img loading="lazy" decoding="async" width="213" height="150" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A42-GREEN-PII.png" class="attachment-full size-full" alt=""></div>
-                    </div>
-                    <div class="elementor-element elementor-element-18596ad6 elementor-widget__width-inherit elementor-absolute flb1 e-transform elementor-widget elementor-widget-image" data-id="18596ad6" data-element_type="widget" data-widget_type="image.default">
-                        <div class="elementor-widget-container"><img loading="lazy" decoding="async" width="333" height="418" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A3-GREEN-PII.webp" class="attachment-full size-full" alt=""></div>
-                    </div>
-                    <div class="elementor-element elementor-element-60819bd7 elementor-widget__width-inherit elementor-absolute flb1 e-transform elementor-widget elementor-widget-image" data-id="60819bd7" data-element_type="widget" data-widget_type="image.default">
-                        <div class="elementor-widget-container"><img loading="lazy" decoding="async" width="333" height="418" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A3-GREEN-PII.webp" class="attachment-full size-full" alt="" style="transform: scaleX(-1);"></div>
-                    </div>
+                    <img class="decor-flower-left" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A3-GREEN-PII.webp" alt="">
+                    <img class="decor-flower-right" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A3-GREEN-PII.webp" alt="">
                 </div>
 
                 <div class="anim-item scroll-reveal elementor-element elementor-element-594a2c0d elementor-widget__width-inherit elementor-widget elementor-widget-heading" data-id="594a2c0d" data-element_type="widget" data-widget_type="heading.default">
@@ -399,7 +572,7 @@
                         <h2 class="elementor-heading-title elementor-size-default">Mutiara Alita Firdaus</h2>
                     </div>
                 </div>
-                <div class="anim-item scroll-reveal elementor-element elementor-element-1f2b9067 elementor-widget__width-inherit elementor-widget elementor-widget-text-editor" data-delay="200" data-id="1f2b9067" data-element_type="widget" data-widget_type="text-editor.default">
+                <div class="anim-item scroll-reveal elementor-element elementor-element-1f2b9067 elementor-widget__width-inherit elementor-widget elementor-widget-text-editor" data-delay="180" data-id="1f2b9067" data-element_type="widget" data-widget_type="text-editor.default">
                     <div class="elementor-widget-container">
                         Putri dari Bapak Heru Didik Murwanto (Alm)<br> &amp; Ibu Lis Munaroch
                     </div>
@@ -411,31 +584,15 @@
                     </div>
                 </div>
 
-                <!-- MEMPELAI PRIA -->
-                <div class="anim-item scroll-reveal elementor-element elementor-element-ec66301 e-con-full e-flex e-con e-child" data-id="ec66301" data-element_type="container">
-                    <div class="elementor-element elementor-element-7e499ad0 fra elementor-widget elementor-widget-image" data-id="7e499ad0" data-element_type="widget" data-widget_type="image.default">
-                        <div class="elementor-widget-container">
-                            <img loading="lazy" decoding="async" width="1058" height="1481" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/muslim-21-p-1-1-1.png" class="attachment-full size-full" alt="">
-                        </div>
+                <!-- MEMPELAI PRIA (PRABU) -->
+                <div class="anim-item scroll-reveal profile-arch-box">
+                    <img class="decor-leaf-left" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A42-GREEN-PII.png" alt="">
+                    <img class="decor-leaf-right" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A42-GREEN-PII.png" alt="">
+                    <div class="profile-arch-frame">
+                        <img class="avatar-img" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/muslim-21-p-1-1-1.png" alt="Prabu">
                     </div>
-                    <div class="elementor-element elementor-element-53b42244 elementor-widget__width-inherit elementor-absolute fla1 elementor-widget elementor-widget-image" data-id="53b42244" data-element_type="widget" data-widget_type="image.default">
-                        <div class="elementor-widget-container"><img loading="lazy" decoding="async" width="642" height="649" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A2-GREEN-PII.webp" class="attachment-full size-full" alt=""></div>
-                    </div>
-                    <div class="elementor-element elementor-element-18ff37ec elementor-widget__width-inherit elementor-absolute fla1 e-transform elementor-widget elementor-widget-image" data-id="18ff37ec" data-element_type="widget" data-widget_type="image.default">
-                        <div class="elementor-widget-container"><img loading="lazy" decoding="async" width="642" height="649" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A2-GREEN-PII.webp" class="attachment-full size-full" alt="" style="transform: scaleX(-1);"></div>
-                    </div>
-                    <div class="elementor-element elementor-element-617c431d elementor-widget__width-inherit elementor-absolute pluse e-transform elementor-widget elementor-widget-image" data-id="617c431d" data-element_type="widget" data-widget_type="image.default">
-                        <div class="elementor-widget-container"><img loading="lazy" decoding="async" width="213" height="150" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A42-GREEN-PII.png" class="attachment-full size-full" alt="" style="transform: scaleX(-1);"></div>
-                    </div>
-                    <div class="elementor-element elementor-element-22e70e45 elementor-widget__width-inherit elementor-absolute pluse elementor-widget elementor-widget-image" data-id="22e70e45" data-element_type="widget" data-widget_type="image.default">
-                        <div class="elementor-widget-container"><img loading="lazy" decoding="async" width="213" height="150" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A42-GREEN-PII.png" class="attachment-full size-full" alt=""></div>
-                    </div>
-                    <div class="elementor-element elementor-element-7c32e8dd elementor-widget__width-inherit elementor-absolute flb1 e-transform elementor-widget elementor-widget-image" data-id="7c32e8dd" data-element_type="widget" data-widget_type="image.default">
-                        <div class="elementor-widget-container"><img loading="lazy" decoding="async" width="333" height="418" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A3-GREEN-PII.webp" class="attachment-full size-full" alt=""></div>
-                    </div>
-                    <div class="elementor-element elementor-element-56b9957f elementor-widget__width-inherit elementor-absolute flb1 e-transform elementor-widget elementor-widget-image" data-id="56b9957f" data-element_type="widget" data-widget_type="image.default">
-                        <div class="elementor-widget-container"><img loading="lazy" decoding="async" width="333" height="418" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A3-GREEN-PII.webp" class="attachment-full size-full" alt="" style="transform: scaleX(-1);"></div>
-                    </div>
+                    <img class="decor-flower-left" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A3-GREEN-PII.webp" alt="">
+                    <img class="decor-flower-right" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/BUNGA-A3-GREEN-PII.webp" alt="">
                 </div>
 
                 <div class="anim-item scroll-reveal elementor-element elementor-element-1c29bb73 elementor-widget__width-inherit elementor-widget elementor-widget-heading" data-id="1c29bb73" data-element_type="widget" data-widget_type="heading.default">
@@ -448,16 +605,13 @@
                         <h2 class="elementor-heading-title elementor-size-default">Prabu Anfasa Ikhwanutaqwa</h2>
                     </div>
                 </div>
-                <div class="anim-item scroll-reveal elementor-element elementor-element-1660a743 elementor-widget__width-inherit elementor-widget elementor-widget-text-editor" data-delay="200" data-id="1660a743" data-element_type="widget" data-widget_type="text-editor.default">
+                <div class="anim-item scroll-reveal elementor-element elementor-element-1660a743 elementor-widget__width-inherit elementor-widget elementor-widget-text-editor" data-delay="180" data-id="1660a743" data-element_type="widget" data-widget_type="text-editor.default">
                     <div class="elementor-widget-container">
                         Putra dari Bapak Moh Arif Ichwanudin (Alm)<br> &amp; Ibu Surotun
                     </div>
                 </div>
 
                 <div class="elementor-element elementor-element-28416401 elementor-widget elementor-widget-spacer" data-id="28416401" data-element_type="widget" data-widget_type="spacer.default">
-                    <div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div>
-                </div>
-                <div class="elementor-element elementor-element-41be8d37 elementor-widget elementor-widget-spacer" data-id="41be8d37" data-element_type="widget" data-widget_type="spacer.default">
                     <div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div>
                 </div>
                 <div class="elementor-element elementor-element-453dbe2b elementor-absolute elementor-widget__width-inherit elementor-widget elementor-widget-image" data-id="453dbe2b" data-element_type="widget" data-widget_type="image.default">
@@ -478,7 +632,7 @@
                         <h2 class="elementor-heading-title elementor-size-default">Save The Date</h2>
                     </div>
                 </div>
-                <div class="anim-item scroll-reveal elementor-element elementor-element-7ce7d37b elementor-widget__width-inherit elementor-widget elementor-widget-bisdev_countdown" data-delay="150" data-id="7ce7d37b" data-element_type="widget" data-widget_type="bisdev_countdown.default">
+                <div class="anim-item scroll-reveal elementor-element elementor-element-7ce7d37b elementor-widget__width-inherit elementor-widget elementor-widget-bisdev_countdown" data-delay="120" data-id="7ce7d37b" data-element_type="widget" data-widget_type="bisdev_countdown.default">
                     <div class="elementor-widget-container">
                         <div class="idb-countdown">
                             <div class="idb-countdown__row">
@@ -490,7 +644,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="anim-item scroll-reveal elementor-element elementor-element-1b8e2f42 elementor-widget elementor-widget-text-editor" data-delay="300" data-id="1b8e2f42" data-element_type="widget" data-widget_type="text-editor.default">
+                <div class="anim-item scroll-reveal elementor-element elementor-element-1b8e2f42 elementor-widget elementor-widget-text-editor" data-delay="240" data-id="1b8e2f42" data-element_type="widget" data-widget_type="text-editor.default">
                     <div class="elementor-widget-container">
                         Dan kami bersyukur, dipertemukan Allah di waktu terbaik, Kini kami menanti hari istimewa kami.
                     </div>
@@ -664,17 +818,17 @@
                             <h2 class="elementor-heading-title elementor-size-default">Amplop Digital</h2>
                         </div>
                     </div>
-                    <div class="anim-item scroll-reveal elementor-element elementor-element-62cf7df elementor-widget__width-inherit elementor-widget elementor-widget-text-editor" data-delay="150" data-id="62cf7df" data-element_type="widget" data-widget_type="text-editor.default">
+                    <div class="anim-item scroll-reveal elementor-element elementor-element-62cf7df elementor-widget__width-inherit elementor-widget elementor-widget-text-editor" data-delay="120" data-id="62cf7df" data-element_type="widget" data-widget_type="text-editor.default">
                         <div class="elementor-widget-container">
                             Doa restu Anda merupakan karunia yang sangat berarti bagi kami, dan jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.
                         </div>
                     </div>
-                    <div class="anim-item scroll-reveal elementor-element elementor-element-1a1486c7 elementor-align-center elementor-widget elementor-widget-button" data-delay="250" data-id="1a1486c7" data-element_type="widget" id="klik" data-widget_type="button.default" style="cursor:pointer;">
+                    <div class="anim-item scroll-reveal elementor-element elementor-element-1a1486c7 elementor-align-center elementor-widget elementor-widget-button" data-delay="220" data-id="1a1486c7" data-element_type="widget" id="klik" data-widget_type="button.default" style="cursor:pointer;">
                         <div class="elementor-widget-container">
                             <div class="elementor-button-wrapper">
                                 <a class="elementor-button elementor-size-xs" role="button">
                                     <span class="elementor-button-content-wrapper">
-                                        <span class="elementor-button-text">Klik disini</span>
+                                        <span class="elementor-button-text">Klik Disini</span>
                                     </span>
                                 </a>
                             </div>
@@ -750,13 +904,13 @@
                         <h2 class="elementor-heading-title elementor-size-default">Ucapkan Sesuatu</h2>
                     </div>
                 </div>
-                <div class="anim-item scroll-reveal elementor-element elementor-element-46f768c4 elementor-widget__width-inherit elementor-widget elementor-widget-text-editor" data-delay="150" data-id="46f768c4" data-element_type="widget" data-widget_type="text-editor.default">
+                <div class="anim-item scroll-reveal elementor-element elementor-element-46f768c4 elementor-widget__width-inherit elementor-widget elementor-widget-text-editor" data-delay="120" data-id="46f768c4" data-element_type="widget" data-widget_type="text-editor.default">
                     <div class="elementor-widget-container">
                         Berikan Ucapan &amp; Doa Restu
                     </div>
                 </div>
 
-                <div class="anim-item scroll-reveal elementor-element elementor-element-1add8ebf elementor-widget elementor-widget-niku-rsvp" data-delay="250" data-id="1add8ebf" data-element_type="widget" data-widget_type="niku-rsvp.default">
+                <div class="anim-item scroll-reveal elementor-element elementor-element-1add8ebf elementor-widget elementor-widget-niku-rsvp" data-delay="220" data-id="1add8ebf" data-element_type="widget" data-widget_type="niku-rsvp.default">
                     <div class="elementor-widget-container">
                         <div class="rsvp-card" id="gsheet-rsvp-card">
                             
@@ -803,7 +957,7 @@
                             <div class="rsvp-comments-wrap">
                                 <div class="rsvp-list-wrap">
                                     <ul class="rsvp-list" id="rsvp-comments-list">
-                                        <li class="rsvp-item" style="justify-content:center; color:#666; font-size:13px;">Memuat ucapan...</li>
+                                        <li class="rsvp-item" style="justify-content:center; color:#666; font-size:13px;">Hubungkan URL Google Apps Script untuk menampilkan ucapan.</li>
                                     </ul>
                                 </div>
                             </div>
@@ -825,17 +979,17 @@
                             <img decoding="async" width="654" height="523" src="https://by.punakawandigital.com/wp-content/uploads/2026/06/muslim-21-pos-flip-e1719212235813-1.png" class="attachment-full size-full" alt="">
                         </div>
                     </div>
-                    <div class="anim-item scroll-reveal elementor-element elementor-element-129da6f elementor-widget elementor-widget-text-editor" data-delay="150" data-id="129da6f" data-element_type="widget" data-widget_type="text-editor.default">
+                    <div class="anim-item scroll-reveal elementor-element elementor-element-129da6f elementor-widget elementor-widget-text-editor" data-delay="120" data-id="129da6f" data-element_type="widget" data-widget_type="text-editor.default">
                         <div class="elementor-widget-container">
                             Merupakan suatu kehormatan dan kebahagiaan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.
                         </div>
                     </div>
-                    <div class="anim-item scroll-reveal elementor-element elementor-element-18348773 elementor-widget elementor-widget-text-editor" data-delay="250" data-id="18348773" data-element_type="widget" data-widget_type="text-editor.default">
+                    <div class="anim-item scroll-reveal elementor-element elementor-element-18348773 elementor-widget elementor-widget-text-editor" data-delay="220" data-id="18348773" data-element_type="widget" data-widget_type="text-editor.default">
                         <div class="elementor-widget-container">
                             Kami yang berbahagia,
                         </div>
                     </div>
-                    <div class="anim-item scroll-reveal elementor-element elementor-element-2321cd3d elementor-widget elementor-widget-heading" data-delay="350" data-id="2321cd3d" data-element_type="widget" data-widget_type="heading.default">
+                    <div class="anim-item scroll-reveal elementor-element elementor-element-2321cd3d elementor-widget elementor-widget-heading" data-delay="320" data-id="2321cd3d" data-element_type="widget" data-widget_type="heading.default">
                         <div class="elementor-widget-container">
                             <h2 class="elementor-heading-title elementor-size-default">Firda &amp; Prabu</h2>
                         </div>
@@ -893,7 +1047,7 @@
     }
 })();
 
-// 2. Buka Undangan + Sinkronisasi Waktu Animasi, Video & Musik
+// 2. Transisi Halus Buka Undangan + Urutan Kotak Putih & Teks Hero
 document.addEventListener('DOMContentLoaded', function(){
     const openBtn = document.getElementById('open');
     const audio = document.getElementById('bg-music');
@@ -921,7 +1075,6 @@ document.addEventListener('DOMContentLoaded', function(){
         });
     }
 
-    // Intersection Observer untuk animasi scroll
     const scrollObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -932,46 +1085,64 @@ document.addEventListener('DOMContentLoaded', function(){
                 scrollObserver.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.12 });
 
     if (openBtn) {
         openBtn.addEventListener('click', function() {
             const kolom = document.getElementById('kolom');
             const sec = document.getElementById('sec');
+            const heroWhiteBox = document.getElementById('hero-white-box');
             
-            // Animasi tirai cover naik ke atas (1.2 detik)
-            if (kolom) kolom.style.cssText = 'transform:translateY(-100%);transition:1.2s cubic-bezier(0.22, 1, 0.36, 1);';
-            if (sec) {
-                sec.style.cssText = 'opacity:0;transition:1.2s ease-in-out;';
-                setTimeout(() => sec.style.visibility = 'hidden', 1200);
+            // Transisi tirai cover naik + fade-out lembut (1.15 detik)
+            if (kolom) {
+                kolom.style.cssText = 'transform: translateY(-100%) scale(1.02); opacity: 0; transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.95s ease-out;';
             }
+            if (sec) {
+                sec.style.cssText = 'opacity: 0; transition: opacity 1.15s ease-in-out;';
+                setTimeout(() => { sec.style.visibility = 'hidden'; }, 1150);
+            }
+
             document.body.classList.remove('is-locked');
             document.body.style.position = '';
             document.body.style.overflow = '';
 
-            // Jalankan video & musik bersamaan saat tirai terbuka
+            // Mulai video & musik
             if (heroVideo) {
                 heroVideo.currentTime = 0;
                 heroVideo.play().catch(() => {});
             }
             playAudio();
 
-            // Picu animasi panel kiri desktop & hero slide dengan timing presisi
-            document.querySelectorAll('.desktop-reveal, .hero-reveal').forEach(el => {
-                const delay = parseInt(el.getAttribute('data-delay') || '300', 10);
+            // 1) Munculkan wadah putih semi-transparan di halaman pertama terlebih dahulu (280ms)
+            if (heroWhiteBox) {
+                setTimeout(() => {
+                    heroWhiteBox.classList.add('is-visible');
+                }, 280);
+            }
+
+            // 2) Sesaat setelah wadah putih mulai muncul, munculkan teks di dalamnya secara cepat & berurutan
+            document.querySelectorAll('.hero-text-reveal').forEach(el => {
+                const textDelay = parseInt(el.getAttribute('data-delay') || '180', 10) + 220;
                 setTimeout(() => {
                     el.classList.add('is-visible');
-                }, delay);
+                }, textDelay);
             });
 
-            // Aktifkan observer untuk section bawah saat user scroll
+            // 3) Munculkan teks panel kiri desktop
+            document.querySelectorAll('.desktop-reveal').forEach(el => {
+                const deskDelay = parseInt(el.getAttribute('data-delay') || '220', 10);
+                setTimeout(() => {
+                    el.classList.add('is-visible');
+                }, deskDelay);
+            });
+
+            // 4) Aktifkan observer untuk elemen di bawah saat halaman di-scroll
             document.querySelectorAll('.scroll-reveal').forEach(el => {
                 scrollObserver.observe(el);
             });
         }, { once: true });
     }
 
-    // Smooth Scroll Save The Date
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
